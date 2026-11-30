@@ -1,26 +1,78 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: #041E33;
+  --color-navy-soft: #082944;
+  --color-navy-border: #163C5A;
+
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-hairline: #CBD5E1;
+  --color-ink: #081E30;
+  --color-ink-muted: #3D5266;
+
+  --color-ocean: #0068A8;
+  --color-amber: #D88018;
+  --color-amber-hover: #C47110;
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    scroll-behavior: auto;
+    background-color: #ffffff;
+    color: #081e30;
+  }
+
+  ::selection {
+    background-color: #D88018;
+    color: #041E33;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D88018;
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@keyframes hero-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: hero-progress 6.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress-bar {
+    animation: none;
+    transform: scaleX(1);
+  }
 }
